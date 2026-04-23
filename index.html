@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Map Puzzle — szablon i kroki implementacji</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+    <header>
+        <h1>Map Puzzle — szablon</h1>
+        <div class="controls">
+            <button id="locBtn">Moja lokalizacja</button>
+            <button id="notifBtn">Poproś o powiadomienia</button>
+            <button id="downloadBtn">Pobierz / Zrób mapę</button>
+        </div>
+    </header>
+
+    <div id="map" aria-label="Mapa interaktywna"></div>
+
+    <main>
+        <section>
+            <div id="positionInfo" style="margin-bottom: 16px; padding: 8px; background: #f0f0f0; border-radius: 4px;">
+                <strong>Latitude:</strong> <span id="latitude">-</span><br>
+                <strong>Longitude:</strong> <span id="longitude">-</span><br>
+            </div>
+            <div id="table" aria-label="Stół docelowy (miejsca na kafelki)"></div>
+            <div id="controls-note" style="margin-top:8px;color:#444; font-size:13px">
+                Kliknij "Pobierz / Zrób mapę" aby wygenerować kafelki z aktualnego widoku mapy.
+            </div>
+        </section>
+
+        <aside id="pudelko">
+            <h3 style="margin:0 0 8px 0">Stół (rozrzucone kafelki)</h3>
+            <div id="pieces" aria-label="Rozrzucone kafelki - przeciągnij na stół"></div>
+            <div id="status"></div>
+        </aside>
+    </main>
+
+    <footer>
+        Szablon z placeholderami i krokami implementacji.
+    </footer>
+
+    <!-- Biblioteki -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</div>
+</body>
+</html>
